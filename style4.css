@@ -1,0 +1,163 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  height: 100vh;
+  background: #0e0f10;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/*-----------------LAMP---------------*/
+.lamp-container{
+  position: relative;
+  height: 280px;
+  margin-bottom: 20px;
+}
+
+.string{
+  width: 3px;
+  height: 80px;
+  background: #aaa;
+  margin: 0 auto;
+  transition: 0.3s ease;
+  position: relative;
+}
+
+.string.active{
+  animation: pull 0.2s ease;
+}
+
+@keyframes pull {
+  0% {height: 80px;}
+  50%{height: 100px;}
+  100%{height: 80px;}
+}
+
+.lamp{
+  position: relative;
+}
+
+.lamp-head{
+  width: 150px;
+  height: 110px;
+  background: #1f1f1f;
+  border-radius: 70px 70px 40px 40px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+}
+
+.eye{
+  width: 22px;
+  height: 10px;
+  background: #555;
+  border-radius: 50px;
+  position: relative;
+  transition: 0.15s;
+}
+
+.stand{
+  width: 20px;
+  height: 120px;
+  background: #333;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+.light {
+  position: absolute;
+  top: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(#ffdf8a50, #0000);
+  border-radius: 50%;
+  opacity: 0;
+  transition: 0.5s ease;
+}
+
+/* ---------------- Login box ---------------- */
+
+.login-box {
+  background: #1a1b1d;
+  padding: 25px;
+  border-radius: 14px;
+  width: 280px;
+  text-align: center;
+  box-shadow: 0 0 20px #0006 inset;
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.login-box h2 {
+  color: white;
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: #2c2d2f;
+  color: white;
+}
+
+#login-btn {
+  width: 100%;
+  padding: 10px;
+  background: #fca311;
+  border: none;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#login-btn:active {
+  transform: scale(0.95);
+}
+
+.forgot {
+  display: block;
+  margin-top: 10px;
+  color: #bbb;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.forgot:hover {
+  color: white;
+}
+
+/* Lamp shake on wrong password */
+.shake {
+  animation: shakeLamp 0.4s ease;
+}
+
+@keyframes shakeLamp {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-10px); }
+  100% { transform: translateX(0); }
+}

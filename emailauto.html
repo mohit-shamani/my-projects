@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, inital-scale=1.0">
+   <title>Advance Expense Tracker</title>
+   <link rel="stylesheet" href="style.css"> 
+  </head>
+  <body>
+    <header>
+      <h1>Expenses Tracker</h1>
+      <button id="addExpenseBtn"></button>
+    </header>
+
+    <!--Filters-->
+    <section id="filters">
+      <input type="text" id="searchInput" placeholder="Search Expense. . .">
+      <select id="categoryFilter">
+        <option value="">All Categories</option>
+        <option value="Food">Food</option>
+        <option value="Travel">Travel</option>
+        <option value="Bills">Bills</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Rent">Rent</option>
+      </select>
+
+      <input type="date" id="formDate">
+      <input type="date" id="toDate">
+    </section>
+
+    <!--Stats-->
+    <section id="stats">
+      <div class="stat-box">
+        <h3>Total Spending</h3>
+        <p id="totalSpend">₹0</p>
+      </div>
+      <div class="stat-box">
+        <h3>Highest Category</h3>
+        <p id="topCategory">-</p>
+      </div>
+      <div class="stat-box">
+      <h3>Daily Average</h3>
+      <p id="dailyAvg">₹0</p>
+    </div>
+    <div class="stat-box">
+      <h3>Monthly Burn Rate</h3>
+      <p id="burnRate">₹0</p>
+    </div>
+    </section>
+
+    <!-- Analytics Chart -->
+  <canvas id="categoryChart" height="100"></canvas>
+
+  <!-- Expense List -->
+  <section id="expenseList"></section>
+
+  <!-- Modal -->
+   <div id="expeseModal" class="modal">
+    
+   </div>
+  </body>
+</html>

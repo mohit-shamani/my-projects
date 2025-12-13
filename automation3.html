@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="widht=device-width, initial-scale=1.0">
+  <title>Test Job Portal-3</title>
+  <style>
+    /*========css styling=========*/
+
+    /*import google fonts*/
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    /*CSS Varialblles for Easy Theming*/
+    :root{
+        --bg-primary: #0a0e27;
+            --bg-secondary: #151932;
+            --bg-card: #1a1f3a;
+            --bg-card-hover: #222947;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --border: #2d3250;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+    }
+
+    /*Global Reset*/
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body{
+        font-family: 'Inter', sans-serif;
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+
+    header{
+        background: var(--bg-secondary);
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(10px);
+    }
+
+    .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Search Bar */
+        .search-container {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 2rem;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.8rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+        }
+        
+        /* Filters Sidebar */
+        .filters-sidebar {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .filter-section {
+            margin-bottom: 2rem;
+        }
+        
+        .filter-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .filter-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Checkbox Styling */
+        .filter-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .filter-option:hover {
+            transform: translateX(3px);
+        }
+        
+        .filter-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 0.8rem;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+        
+        .filter-option label {
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Salary Range Slider */
+        .salary-range {
+            margin-top: 1rem;
+        }
+        
+        .range-slider {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-card);
+            border-radius: 10px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--accent);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .range-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.2);
+        }
+        
+        .range-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: var(--accent);
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .salary-display {
+            margin-top: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        /* Clear Filters Button */
+        .clear-filters {
+            width: 100%;
+            padding: 0.8rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .clear-filters:hover {
+            background: var(--bg-card);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        
+        /* Jobs Grid */
+        .jobs-container {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .jobs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .jobs-count {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        /* Job Card */
+        .job-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+        }
+        
+        .job-card:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+        
+        .job-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .job-role {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .job-salary {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+        
+        .job-details {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .job-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .job-detail-icon {
+            font-size: 1rem;
+        }
+        
+        .job-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 1rem 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .job-tags {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 20px;
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .apply-btn {
+            margin-top: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .apply-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+        
+        /* Modal Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .modal-content {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid var(--border);
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+        
+        .close-modal:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            transform: rotate(90deg);
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .modal-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .file-input {
+            padding: 0.7rem;
+            cursor: pointer;
+        }
+        
+        .file-input::-webkit-file-upload-button {
+            padding: 0.6rem 1.2rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-right: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .file-input::-webkit-file-upload-button:hover {
+            background: var(--accent-hover);
+        }
+        
+        .file-info {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        .file-info.error {
+            color: var(--danger);
+        }
+        
+        .file-info.success {
+            color: var(--success);
+        }
+        
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* No Results Message */
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+        
+        .no-results-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .no-results h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        /* Thank You Page */
+        .thank-you-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .thank-you-page.active {
+            display: flex;
+        }
+        
+        .thank-you-content {
+            text-align: center;
+            max-width: 500px;
+            padding: 2rem;
+        }
+        
+        .success-icon {
+            font-size: 5rem;
+            color: var(--success);
+            margin-bottom: 1.5rem;
+            animation: scaleIn 0.5s ease;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+        
+        .thank-you-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent), #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .thank-you-content p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .back-btn {
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-sidebar {
+                position: static;
+            }
+            
+            .search-container {
+                margin: 1rem 0;
+                max-width: 100%;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .logo {
+                margin-bottom: 1rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            header {
+                padding: 1rem;
+            }
+            
+            .job-card {
+                padding: 1.2rem;
+            }
+            
+            .job-details {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+                width: 95%;
+            }
+        }
+  </style>
+</head>
+<body>
+  <!--Header Section-->
+  <header>
+    <div class="header-content">
+      <div class="logo">CarrerHub</div>
+      <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input
+        type="text"
+        class="search-input"
+        id="searchInput"
+        placeholder="Search job titles. . .">
+      </div>
+    </div>
+  </header>
+
+  <!--Main Container-->
+  <div class="container">
+    <!--Filter Sidebar-->
+    <aside class="filters-sidebar">
+      <div class="filter-section">
+        <h3 class="filter-title">Location</h3>
+        <div class="filter-option">
+          <input type="checkbox" id="loc-remote" value="Remote" class="location-filter">
+          <label for="loc-newyork">New York</label>
+        </div>
+        <div class="filter-option">
+                    <input type="checkbox" id="loc-sanfrancisco" value="San Francisco" class="location-filter">
+                    <label for="loc-sanfrancisco">San Francisco</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="loc-london" value="London" class="location-filter">
+                    <label for="loc-london">London</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="loc-berlin" value="Berlin" class="location-filter">
+                    <label for="loc-berlin">Berlin</label>
+                </div>
+      </div>
+
+      <div class="filter-section">
+        <h3 class="filter-title">Work Type</h3>
+                <div class="filter-option">
+                    <input type="checkbox" id="work-remote" value="Remote" class="worktype-filter">
+                    <label for="work-remote">Remote</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="work-hybrid" value="Hybrid" class="worktype-filter">
+                    <label for="work-hybrid">Hybrid</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="work-onsite" value="On-Site" class="worktype-filter">
+                    <label for="work-onsite">On-Site</label>
+                </div>
+      </div>
+
+      <div class="filter-section">
+                <h3 class="filter-title">Job Role</h3>
+                <div class="filter-option">
+                    <input type="checkbox" id="role-engineering" value="Engineering" class="role-filter">
+                    <label for="role-engineering">Engineering</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="role-design" value="Design" class="role-filter">
+                    <label for="role-design">Design</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="role-marketing" value="Marketing" class="role-filter">
+                    <label for="role-marketing">Marketing</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="role-sales" value="Sales" class="role-filter">
+                    <label for="role-sales">Sales</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="role-product" value="Product" class="role-filter">
+                    <label for="role-product">Product</label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3 class="filter-title">Salary Range</h3>
+                <div class="salary-range">
+                    <input 
+                        type="range" 
+                        class="range-slider" 
+                        id="salaryRange" 
+                        min="0" 
+                        max="200000" 
+                        step="10000" 
+                        value="200000"
+                    >
+                    <div class="salary-display">
+                        Up to $<span id="salaryValue">200,000</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="clear-filters" id="clearFilters">Clear All Filters</button>
+    </aside>
+
+    <!--Jobs Container-->
+    <main>
+      <div class="jobs-header">
+        <div class="jobs-count" id="jobscount">8 jobs Found</div>
+      </div>
+      <div class="jobs-container" id="jobsContainer">
+        <!--job cards will be dynamically inserted here-->
+      </div>
+      <div class="no-results" id="noResults" style="display: none;">
+                <div class="no-results-icon">😔</div>
+                <h2>No Jobs Found</h2>
+                <p>Try adjusting your filters or search criteria</p>
+            </div>
+    </main>
+  </div>
+
+  <!--Application Modal-->
+  <div class="modal" id="applicationModal">
+    <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h2 class="modal-title" id="modalJobTitle">Apply for Position</h2>
+            <p class="modal-subtitle" id="modalJobCompany"></p>
+            
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label class="form-label" for="applicantName">Full Name *</label>
+                    <input 
+                        type="text" 
+                        class="form-input" 
+                        id="applicantName" 
+                        required
+                        placeholder="John Doe"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="applicantEmail">Email Address *</label>
+                    <input 
+                        type="email" 
+                        class="form-input" 
+                        id="applicantEmail" 
+                        required
+                        placeholder="john@example.com"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="applicantPhone">Phone Number *</label>
+                    <input 
+                        type="tel" 
+                        class="form-input" 
+                        id="applicantPhone" 
+                        required
+                        placeholder="+1 (555) 123-4567"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="applicantResume">Resume/CV * (PDF, DOC, DOCX - Max 5MB)</label>
+                    <input 
+                        type="file" 
+                        class="form-input file-input" 
+                        id="applicantResume"
+                        accept=".pdf,.doc,.docx"
+                        required
+                    >
+                    <div class="file-info" id="resumeInfo"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="applicantCoverLetter">Cover Letter (PDF, DOC, DOCX - Max 5MB)</label>
+                    <input 
+                        type="file" 
+                        class="form-input file-input" 
+                        id="applicantCoverLetter"
+                        accept=".pdf,.doc,.docx"
+                    >
+                    <div class="file-info" id="coverLetterInfo"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="applicantMessage">Additional Message</label>
+                    <textarea 
+                        class="form-textarea" 
+                        id="applicantMessage"
+                        placeholder="Any additional information you'd like to share..."
+                    ></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Submit Application</button>
+            </form>
+        </div>
+  </div>
+  <!--Thankyou page-->
+  <div class="thank-you-page" id="thankYouPage">
+    <div class="thank-you-content">
+      <div class="success-icon">✓</div>
+      <h1>Application Received</h1>
+      <p>Thank you for applying. We've received your application and our team will review it shortly. You'll hear from us soon!</p>
+      <button class="back-btn" id="backToJobs">Back to Jobs</button>
+    </div>
+  </div>
+
+  <script>
+    //==========javascript functionality===========
+    // sample job data array
+    const jobsData = [
+            {
+                id: 1,
+                title: "Senior Frontend Developer",
+                role: "Engineering",
+                location: "San Francisco",
+                salary: 140000,
+                workType: "Hybrid",
+                description: "We're looking for an experienced frontend developer to join our dynamic team. You'll be working on cutting-edge web applications using React, TypeScript, and modern CSS frameworks.",
+                tags: ["React", "TypeScript", "CSS"]
+            },
+            {
+                id: 2,
+                title: "UX/UI Designer",
+                role: "Design",
+                location: "Remote",
+                salary: 95000,
+                workType: "Remote",
+                description: "Join our design team to create beautiful, user-friendly interfaces. You'll work closely with product managers and developers to bring innovative designs to life.",
+                tags: ["Figma", "UI/UX", "Design Systems"]
+            },
+            {
+                id: 3,
+                title: "DevOps Engineer",
+                role: "Engineering",
+                location: "New York",
+                salary: 130000,
+                workType: "On-Site",
+                description: "Help us build and maintain robust CI/CD pipelines and cloud infrastructure. Experience with AWS, Kubernetes, and Docker is essential.",
+                tags: ["AWS", "Kubernetes", "Docker"]
+            },
+            {
+                id: 4,
+                title: "Digital Marketing Manager",
+                role: "Marketing",
+                location: "London",
+                salary: 85000,
+                workType: "Hybrid",
+                description: "Lead our digital marketing initiatives across multiple channels. You'll develop strategies, manage campaigns, and analyze performance metrics.",
+                tags: ["SEO", "Analytics", "Campaign Management"]
+            },
+            {
+                id: 5,
+                title: "Product Manager",
+                role: "Product",
+                location: "Berlin",
+                salary: 110000,
+                workType: "Hybrid",
+                description: "Drive product strategy and roadmap for our flagship products. Work cross-functionally with engineering, design, and business teams.",
+                tags: ["Strategy", "Agile", "Roadmapping"]
+            },
+            {
+                id: 6,
+                title: "Sales Development Representative",
+                role: "Sales",
+                location: "Remote",
+                salary: 65000,
+                workType: "Remote",
+                description: "Generate new business opportunities through outbound prospecting. Ideal for someone with strong communication skills and a passion for sales.",
+                tags: ["B2B Sales", "Lead Generation", "CRM"]
+            },
+            {
+                id: 7,
+                title: "Full Stack Developer",
+                role: "Engineering",
+                location: "San Francisco",
+                salary: 155000,
+                workType: "Remote",
+                description: "Build scalable web applications from front to back. Work with Node.js, React, PostgreSQL, and modern cloud technologies.",
+                tags: ["Node.js", "React", "PostgreSQL"]
+            },
+            {
+                id: 8,
+                title: "Content Marketing Specialist",
+                role: "Marketing",
+                location: "New York",
+                salary: 72000,
+                workType: "Hybrid",
+                description: "Create compelling content that engages our audience. You'll write blog posts, create social media content, and develop email campaigns.",
+                tags: ["Content Writing", "SEO", "Social Media"]
+            }
+        ];
+
+       // DOM ELEMENTS
+       const jobsContainer = document.getElementById('jobsContainer');
+       const jobsCount = document.getElementById('jobsCount');
+       const noResults = document.getElementById('noResults');
+       const searchInput = document.getElementById('searchInput');
+        const salaryRange = document.getElementById('salaryRange');
+        const salaryValue = document.getElementById('salaryValue');
+        const clearFiltersBtn = document.getElementById('clearFilters');
+        const applicationModal = document.getElementById('applicationModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const applicationForm = document.getElementById('applicationForm');
+        const thankYouPage = document.getElementById('thankYouPage');
+        const backToJobsBtn = document.getElementById('backToJobs'); 
+
+        // State Variables
+        let currentFilters = {
+            locations: [],
+            workTypes: [],
+            roles: [],
+            maxSalary: 200000,
+            searchTerm: ''
+        };
+
+        // Initialize the application
+        function init() {
+            renderJobs(jobsData);
+            setupEventListeners();
+        }
+
+        // Setup all event listeners
+        function setupEventListeners() {
+            // Location filters
+            document.querySelectorAll('.location-filter').forEach(checkbox => {
+                checkbox.addEventListener('change', handleFilterChange);
+            });
+
+            // Work type filters
+            document.querySelectorAll('.worktype-filter').forEach(checkbox => {
+                checkbox.addEventListener('change', handleFilterChange);
+            });
+
+            // Role filters
+            document.querySelectorAll('.role-filter').forEach(checkbox => {
+                checkbox.addEventListener('change', handleFilterChange);
+            });
+
+            // Salary range slider
+            salaryRange.addEventListener('input', handleSalaryChange);
+
+            // Search input
+            searchInput.addEventListener('input', handleSearchChange);
+
+            // Clear filters button
+            clearFiltersBtn.addEventListener('click', clearAllFilters);
+
+            // Modal controls
+            closeModalBtn.addEventListener('click', closeModal);
+            applicationModal.addEventListener('click', (e) => {
+                if (e.target === applicationModal) closeModal();
+            });
+
+            // Form submission
+            applicationForm.addEventListener('submit', handleFormSubmit);
+
+            // Thank you page back button
+            backToJobsBtn.addEventListener('click', () => {
+                thankYouPage.classList.remove('active');
+            });
+        }
+
+        // Handle filter changes
+        function handleFilterChange() {
+            // Get all selected locations
+            currentFilters.locations = Array.from(document.querySelectorAll('.location-filter:checked'))
+                .map(cb => cb.value);
+
+            // Get all selected work types
+            currentFilters.workTypes = Array.from(document.querySelectorAll('.worktype-filter:checked'))
+                .map(cb => cb.value);
+
+            // Get all selected roles
+            currentFilters.roles = Array.from(document.querySelectorAll('.role-filter:checked'))
+                .map(cb => cb.value);
+
+            applyFilters();
+        }
+
+        // Handle salary range change
+        function handleSalaryChange(e) {
+            const value = parseInt(e.target.value);
+            currentFilters.maxSalary = value;
+            salaryValue.textContent = value.toLocaleString();
+            applyFilters();
+        }
+
+        // Handle search input change
+        function handleSearchChange(e) {
+            currentFilters.searchTerm = e.target.value.toLowerCase();
+            applyFilters();
+        }
+
+        // Apply all filters to jobs data
+        function applyFilters() {
+            let filteredJobs = jobsData;
+
+            // Filter by location (if any selected)
+            if (currentFilters.locations.length > 0) {
+                filteredJobs = filteredJobs.filter(job => 
+                    currentFilters.locations.includes(job.location)
+                );
+            }
+
+            // Filter by work type (if any selected)
+            if (currentFilters.workTypes.length > 0) {
+                filteredJobs = filteredJobs.filter(job => 
+                    currentFilters.workTypes.includes(job.workType)
+                );
+            }
+
+            // Filter by role (if any selected)
+            if (currentFilters.roles.length > 0) {
+                filteredJobs = filteredJobs.filter(job => 
+                    currentFilters.roles.includes(job.role)
+                );
+            }
+
+            // Filter by salary
+            filteredJobs = filteredJobs.filter(job => 
+                job.salary <= currentFilters.maxSalary
+            );
+
+            // Filter by search term
+            if (currentFilters.searchTerm) {
+                filteredJobs = filteredJobs.filter(job =>
+                    job.title.toLowerCase().includes(currentFilters.searchTerm)
+                );
+            }
+
+            renderJobs(filteredJobs);
+        }
+
+        // Clear all filters
+        function clearAllFilters() {
+            // Uncheck all checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                cb.checked = false;
+            });
+
+            // Reset salary range
+            salaryRange.value = 200000;
+            salaryValue.textContent = '200,000';
+
+            // Clear search input
+            searchInput.value = '';
+
+            // Reset filters state
+            currentFilters = {
+                locations: [],
+                workTypes: [],
+                roles: [],
+                maxSalary: 200000,
+                searchTerm: ''
+            };
+
+            renderJobs(jobsData);
+        }
+
+        // Render jobs to the page
+        function renderJobs(jobs) {
+            jobsContainer.innerHTML = '';
+
+            if (jobs.length === 0) {
+                jobsContainer.style.display = 'none';
+                noResults.style.display = 'block';
+                jobsCount.textContent = '0 Jobs Found';
+                return;
+            }
+
+            jobsContainer.style.display = 'grid';
+            noResults.style.display = 'none';
+            jobsCount.textContent = `${jobs.length} Job${jobs.length !== 1 ? 's' : ''} Found`;
+
+            jobs.forEach(job => {
+                const jobCard = createJobCard(job);
+                jobsContainer.appendChild(jobCard);
+            });
+        }
+
+        // Create a job card element
+        function createJobCard(job) {
+            const card = document.createElement('div');
+            card.className = 'job-card';
+            
+            card.innerHTML = `
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">${job.title}</h3>
+                        <p class="job-role">${job.role}</p>
+                    </div>
+                    <div class="job-salary">${job.salary.toLocaleString()}</div>
+                </div>
+                
+                <div class="job-details">
+                    <div class="job-detail-item">
+                        <span class="job-detail-icon">📍</span>
+                        <span>${job.location}</span>
+                    </div>
+                    <div class="job-detail-item">
+                        <span class="job-detail-icon">💼</span>
+                        <span>${job.workType}</span>
+                    </div>
+                </div>
+                
+                <p class="job-description">${job.description}</p>
+                
+                <div class="job-tags">
+                    ${job.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                </div>
+                
+                <button class="apply-btn" onclick="openApplicationModal(${job.id})">
+                    Apply Now
+                </button>
+            `;
+            
+            return card;
+        }
+
+        // Open application modal for a specific job
+        function openApplicationModal(jobId) {
+            const job = jobsData.find(j => j.id === jobId);
+            if (!job) return;
+
+            document.getElementById('modalJobTitle').textContent = job.title;
+            document.getElementById('modalJobCompany').textContent = `${job.role} • ${job.location}`;
+            
+            applicationModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close application modal
+        function closeModal() {
+            applicationModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // File validation function
+        function validateFile(file) {
+            const maxSize = 5 * 1024 * 1024; // 5MB in bytes
+            const allowedTypes = [
+                'application/pdf', 
+                'application/msword', 
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            ];
+
+            if (file.size > maxSize) {
+                alert('File size must be less than 5MB');
+                return false;
+            }
+
+            if (!allowedTypes.includes(file.type)) {
+                alert('Only PDF, DOC, and DOCX files are allowed');
+                return false;
+            }
+
+            return true;
+        }
+
+        // Display file information when selected
+        document.getElementById('applicantResume').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const infoDiv = document.getElementById('resumeInfo');
+
+            if (file) {
+                const fileSize = (file.size / 1024 / 1024).toFixed(2);
+                if (validateFile(file)) {
+                    infoDiv.textContent = `✓ ${file.name} (${fileSize} MB)`;
+                    infoDiv.className = 'file-info success';
+                } else {
+                    infoDiv.textContent = '✗ Invalid file';
+                    infoDiv.className = 'file-info error';
+                    e.target.value = ''; // Clear the input
+                }
+            }
+        });
+
+        document.getElementById('applicantCoverLetter').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const infoDiv = document.getElementById('coverLetterInfo');
+
+            if (file) {
+                const fileSize = (file.size / 1024 / 1024).toFixed(2);
+                if (validateFile(file)) {
+                    infoDiv.textContent = `✓ ${file.name} (${fileSize} MB)`;
+                    infoDiv.className = 'file-info success';
+                } else {
+                    infoDiv.textContent = '✗ Invalid file';
+                    infoDiv.className = 'file-info error';
+                    e.target.value = ''; // Clear the input
+                }
+            }
+        });
+
+        // Handle Application Form Submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('applicantName').value;
+            const email = document.getElementById('applicantEmail').value;
+            const phone = document.getElementById('applicantPhone').value;
+            const resumeFile = document.getElementById('applicantResume').files[0];
+            const coverLetterFile = document.getElementById('applicantCoverLetter').files[0];
+            const message = document.getElementById('applicantMessage').value;
+
+            // Validate required fields
+            if (!name || !email || !phone || !resumeFile) {
+                alert('Please fill in all required fields and upload your resume.');
+                return;
+            }
+
+            // Validate resume file
+            if (!validateFile(resumeFile)) {
+                return;
+            }
+
+            // Validate cover letter if provided
+            if (coverLetterFile && !validateFile(coverLetterFile)) {
+                return;
+            }
+
+            // In a real application, you would send this data to a server using FormData
+            const formData = {
+                name: name,
+                email: email,
+                phone: phone,
+                resume: resumeFile.name,
+                resumeSize: (resumeFile.size / 1024 / 1024).toFixed(2) + ' MB',
+                coverLetter: coverLetterFile ? coverLetterFile.name : 'Not provided',
+                message: message || 'No additional message'
+            };
+
+            console.log('Application submitted:', formData);
+            console.log('Resume file:', resumeFile);
+            if (coverLetterFile) {
+                console.log('Cover letter file:', coverLetterFile);
+            }
+
+            // Close modal and show thank you page
+            applicationModal.classList.remove('active');
+            thankYouPage.classList.add('active');
+            document.body.style.overflow = 'auto';
+
+            // Reset form
+            applicationForm.reset();
+            document.getElementById('resumeInfo').textContent = '';
+            document.getElementById('coverLetterInfo').textContent = '';
+        }
+
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+
+        // Make openApplicationModal globally accessible
+        window.openApplicationModal = openApplicationModal;
+  </script>
+</body>
+</html>

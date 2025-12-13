@@ -1,0 +1,28 @@
+body{
+  background: #0f0f0f;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  padding: 20px; 
+}
+
+header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#filters{
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+input, select{
+  padding: 10px;
+  background: #1a1a1a;
+  border: none;
+  border-radius: 8px;
+  color: white;
+}
+
+.stat
