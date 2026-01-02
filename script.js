@@ -35,7 +35,7 @@ function filterAndRender() {
   filteredProducts = products.filter(p =>{
     const matchCategory = selectedCategory === 'ALL' || p.category === selectedCategory;
     const matchPrice = p.price <= maxPrice;
-    const matchSearch = !searchQuery || 
+    const matchSearch = !searchQuery ||
      p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
           p.category.toLowerCase().includes(searchQuery.toLowerCase());
         return matchCategory && matchPrice && matchSearch;
@@ -52,7 +52,7 @@ function filterAndRender() {
 function renderProducts() {
   const grid = document.getElementById('productGrid');
   document.getElementById('resultsText').textContent = `Showing ${filteredProducts.length} products`;
-  
+
   grid.innerHTML = filteredProducts.map(p => `
     <div class = "product-card">
       <img class="product-img" src="${p.img}" alt="${p.name}"/>
@@ -90,7 +90,7 @@ function toggleWishlist(id) {
 
 function updateCartUI() {
   document.getElementById('cartCount').textContent = cart.reduce((sum, c) => sum + c.qty, 0);
-  
+
   const itemsHTML = cart.map(c =>`
     <div class="cart-item">
           <img src="${c.img}" alt="${c.name}"/>
@@ -102,8 +102,8 @@ function updateCartUI() {
         </div>
     `).join('');
 
-    document.getElementById('cartItems').innerHTML = itemsHtml || '<p style="color:var(--muted);text-align:center;padding:40px">Your cart is empty</p>';
-      
+    document.getElementById('cartItems').innerHTML = itemsHTML || '<p style="color:var(--muted);text-align:center;padding:40px">Your cart is empty</p>';
+
       const subtotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
       document.getElementById('cartSubtotal').textContent = `₹${subtotal.toLocaleString()}`;
 }
